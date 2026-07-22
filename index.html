@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10231f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TravelPose">
+    <title>TravelPose Coach</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/pose.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TravelPose Coach</p>
+          <h1>英国旅行拍照教练</h1>
+        </div>
+        <div class="top-actions">
+          <span id="privacyBadge" class="badge">本地识别</span>
+          <button id="installButton" class="ghost-button" type="button" hidden>添加</button>
+        </div>
+      </header>
+
+      <main class="camera-layout">
+        <section class="viewfinder" aria-label="实时相机">
+          <video id="camera" playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="thirds-grid" aria-hidden="true"></div>
+          <div id="poseGuide" class="pose-guide" aria-hidden="true">
+            <span class="guide-head"></span>
+            <span class="guide-shoulders"></span>
+            <span class="guide-spine"></span>
+            <span class="guide-hips"></span>
+            <span class="guide-leg left"></span>
+            <span class="guide-leg right"></span>
+          </div>
+          <div class="viewfinder-shade" aria-hidden="true"></div>
+          <div class="status-stack">
+            <p id="statusText" class="status-pill">选择场景，开启实时识别</p>
+            <p id="primaryCue" class="primary-cue">把人物放到画面三分之一处</p>
+          </div>
+          <div class="capture-dock">
+            <button id="startButton" class="primary-button" type="button">开启实时识别</button>
+            <button id="switchButton" class="secondary-button" type="button">切换镜头</button>
+            <button id="snapButton" class="secondary-button" type="button" disabled>拍一张</button>
+          </div>
+        </section>
+
+        <section class="coach-panel" aria-label="拍照指导">
+          <div class="control-group">
+            <p class="control-label">英国场景</p>
+            <div id="sceneButtons" class="segmented-row" role="tablist" aria-label="英国场景"></div>
+          </div>
+
+          <div class="select-grid">
+            <label class="field-label" for="shotSelect">
+              拍摄目标
+              <select id="shotSelect">
+                <option value="half">半身人像</option>
+                <option value="full">全身人像</option>
+                <option value="street">街拍行走</option>
+                <option value="personLandscape">风景带人</option>
+                <option value="landscape">纯风景</option>
+              </select>
+            </label>
+            <label class="field-label" for="lensSelect">
+              镜头建议
+              <select id="lensSelect">
+                <option value="auto">跟随场景</option>
+                <option value="wide">0.5x 建筑/大景</option>
+                <option value="main">1x 自然视角</option>
+                <option value="tele">2x/长焦 人像</option>
+              </select>
+            </label>
+          </div>
+
+          <article class="advice-card">
+            <div class="card-header">
+              <p class="card-kicker">下一步</p>
+              <span id="liveScore" class="score-badge">--</span>
+            </div>
+            <ul id="cueList" class="cue-list"></ul>
+          </article>
+
+          <div class="metric-grid" aria-label="实时评分">
+            <article>
+              <span>姿势</span>
+              <strong id="poseScore">--</strong>
+            </article>
+            <article>
+              <span>构图</span>
+              <strong id="frameScore">--</strong>
+            </article>
+            <article>
+              <span>场景</span>
+              <strong id="sceneScore">--</strong>
+            </article>
+          </div>
+
+          <article class="scene-card">
+            <div class="scene-heading">
+              <p id="sceneName">伦敦街头</p>
+              <span id="lensTip">1x 或 2x</span>
+            </div>
+            <ul id="sceneTips" class="scene-tips"></ul>
+          </article>
+
+          <article class="upload-card">
+            <label class="file-label" for="photoInput">导入刚拍照片</label>
+            <input id="photoInput" type="file" accept="image/*">
+          </article>
+        </section>
+      </main>
+
+      <section id="reviewPanel" class="review-panel" hidden aria-label="拍后点评">
+        <div class="review-copy">
+          <p class="card-kicker">拍后点评</p>
+          <h2 id="reviewTitle">这张可以再稳一点</h2>
+          <ul id="reviewList" class="cue-list"></ul>
+          <a id="downloadLink" class="download-link" href="#" download="travelpose-shot.png" hidden>保存截图</a>
+        </div>
+        <img id="reviewImage" alt="刚拍的照片预览">
+      </section>
+    </div>
+  </body>
+</html>

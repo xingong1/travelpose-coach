@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TravelPose Coach">
+  <rect width="512" height="512" rx="96" fill="#10231f"/>
+  <path d="M106 190c0-24 19-43 43-43h45l23-34h78l23 34h45c24 0 43 19 43 43v180c0 24-19 43-43 43H149c-24 0-43-19-43-43V190z" fill="#f3efe4"/>
+  <circle cx="256" cy="278" r="82" fill="#10231f"/>
+  <circle cx="256" cy="278" r="47" fill="#f49b45"/>
+  <path d="M152 216h208M152 342h208M190 178v204M322 178v204" stroke="#10231f" stroke-width="12" stroke-linecap="round" opacity=".22"/>
+</svg>
